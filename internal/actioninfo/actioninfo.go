@@ -16,6 +16,10 @@ type DataParser interface {
 // и экземпляр одной из ваших структур Training или DaySteps
 func Info(dataset []string, dp DataParser) {
 
+	if len(dataset) == 0 {
+		return
+	}
+
 	logFile, err := os.OpenFile("tracker.log", os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0644)
 	if err != nil {
 		log.Fatal(err)
